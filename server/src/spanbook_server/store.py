@@ -166,8 +166,10 @@ def import_run(db: Connection, run: dict) -> int:
             progress=len(run["outputs"]),
         )
         save_outputs(db, run_id, run["outputs"])
-    except (KeyError, TypeError, AttributeError) as e:
-        raise SuiteError(f"the file is not complete: {type(e).__name__} {e}") from e
+    except SuiteError:
+        raise
+    except (KeyError, TypeError, AttributeError, ValueError) as e:
+        raise SuiteError(f"the file is not a good run: {type(e).__name__} {e}") from e
     return run_id
 
 

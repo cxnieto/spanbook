@@ -161,6 +161,8 @@ def test_export_and_import_keep_everything(lab):
     assert lab.post("/api/runs/import", json=run).status_code == 422
     assert lab.post("/api/runs/import", json={"format": "other"}).status_code == 422
     assert lab.post("/api/runs/import", content="nope").status_code == 422
+    run["evaluators"][0]["kind"] = "magic"
+    assert lab.post("/api/runs/import", json=run).status_code == 422
 
 
 def test_a_new_judge_version_replaces_its_scores_and_loses_the_calibration(lab):
