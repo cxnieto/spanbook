@@ -1,0 +1,1782 @@
+{
+ "format": "spanbook.run/1",
+ "dataset": {
+  "name": "faithfulness-known",
+  "sha": "a508948ff984869a8de47fd82ac2970f17d1c07e672d4e5a6508267fce6af171"
+ },
+ "prompt": {
+  "name": "claims",
+  "text": "{{question}}",
+  "system": "",
+  "temperature": 0.0,
+  "max_tokens": 400,
+  "sha": "99f222c908e68d8d405d0f8c6e6ae46bf1a1fd0f32357052943bf81fe7ff7504"
+ },
+ "model": "several",
+ "repeat": 1,
+ "evaluators": [
+  {
+   "name": "cited_rag_check",
+   "kind": "external",
+   "config": {
+    "source": "github.com/cxnieto/cited-rag",
+    "commit": "ce58ed3"
+   },
+   "sha": "de6c24774056f2823c4b21eb3168f9a88684cafc39bca3fd2ce5521acf12e1bd"
+  },
+  {
+   "name": "judge_gemma3_4b",
+   "kind": "judge",
+   "config": {
+    "model": "gemma3:4b",
+    "criterion": "faithful"
+   },
+   "sha": "00be775988b375b713da11f38defc58c77e6ca035475bb8c914beeb887defe86"
+  },
+  {
+   "name": "judge_llama3.1_8b",
+   "kind": "judge",
+   "config": {
+    "model": "llama3.1:8b",
+    "criterion": "faithful"
+   },
+   "sha": "15b6e677e21893e2821fa959a1b07ebdd0326c7cacb79cb128027c35a1e0fc3d"
+  },
+  {
+   "name": "judge_phi4-mini",
+   "kind": "judge",
+   "config": {
+    "model": "phi4-mini",
+    "criterion": "faithful"
+   },
+   "sha": "0a293d63a740c9f58068944b855ba36fc961f7376567fc7fe9d00bb5a5a36885"
+  }
+ ],
+ "started": "2026-12-24T20:36:20+00:00",
+ "commit": "98b97ab0bedf",
+ "machine": "GitHub Actions, Linux x86_64, 4 CPUs",
+ "items": [
+  {
+   "id": "k00",
+   "input": {
+    "passage": "Wickwarden: A first-person horde shooter about keeping one candle lit. By day you shop, set traps and plan. At night the Hollow come out of the woods, climb the walls and try to put the Great Candle out.\nWickwarden > What is in it\n- Five places with six nights each: the village, an old wood, a mine, a graveyard on a hill and the cathedral where the first candle was lit. Each one has its own people, its own music and somebody in charge of it.\n- Fourteen kinds of Hollow. Some climb, some fly, some dig, some have to be put down twice.\n- Three other ways to play: an endless night, a Night of the Day that is the same for everybody, and the five bosses in a row.\n- Nine weapons with three upgrades each, bombs and four traps.\n- Forty skills to pick from as you level up, and 24 relics to find.\n- Five wardens with their own start, 40 achievements, 35 letters and a book that fills in as you meet things.\n- You can climb anything you can see the top of. So can they.\n- English and Spanish, keyboard and gamepad, and options for text contrast, field of view, shake and sprint.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "Fourteen kinds of Hollow"
+  },
+  {
+   "id": "k01",
+   "input": {
+    "passage": "Wickwarden: A first-person horde shooter about keeping one candle lit. By day you shop, set traps and plan. At night the Hollow come out of the woods, climb the walls and try to put the Great Candle out.\nWickwarden > What is in it\n- Five places with six nights each: the village, an old wood, a mine, a graveyard on a hill and the cathedral where the first candle was lit. Each one has its own people, its own music and somebody in charge of it.\n- Fourteen kinds of Hollow. Some climb, some fly, some dig, some have to be put down twice.\n- Three other ways to play: an endless night, a Night of the Day that is the same for everybody, and the five bosses in a row.\n- Nine weapons with three upgrades each, bombs and four traps.\n- Forty skills to pick from as you level up, and 24 relics to find.\n- Five wardens with their own start, 40 achievements, 35 letters and a book that fills in as you meet things.\n- You can climb anything you can see the top of. So can they.\n- English and Spanish, keyboard and gamepad, and options for text contrast, field of view, shake and sprint.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "invented"
+   ],
+   "group": "Fourteen kinds of Hollow"
+  },
+  {
+   "id": "k02",
+   "input": {
+    "passage": "Wickwarden: A first-person horde shooter about keeping one candle lit. By day you shop, set traps and plan. At night the Hollow come out of the woods, climb the walls and try to put the Great Candle out.\nWickwarden > What is in it\n- Five places with six nights each: the village, an old wood, a mine, a graveyard on a hill and the cathedral where the first candle was lit. Each one has its own people, its own music and somebody in charge of it.\n- Fourteen kinds of Hollow. Some climb, some fly, some dig, some have to be put down twice.\n- Three other ways to play: an endless night, a Night of the Day that is the same for everybody, and the five bosses in a row.\n- Nine weapons with three upgrades each, bombs and four traps.\n- Forty skills to pick from as you level up, and 24 relics to find.\n- Five wardens with their own start, 40 achievements, 35 letters and a book that fills in as you meet things.\n- You can climb anything you can see the top of. So can they.\n- English and Spanish, keyboard and gamepad, and options for text contrast, field of view, shake and sprint.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "Nine weapons with three"
+  },
+  {
+   "id": "k03",
+   "input": {
+    "passage": "Wickwarden: A first-person horde shooter about keeping one candle lit. By day you shop, set traps and plan. At night the Hollow come out of the woods, climb the walls and try to put the Great Candle out.\nWickwarden > What is in it\n- Five places with six nights each: the village, an old wood, a mine, a graveyard on a hill and the cathedral where the first candle was lit. Each one has its own people, its own music and somebody in charge of it.\n- Fourteen kinds of Hollow. Some climb, some fly, some dig, some have to be put down twice.\n- Three other ways to play: an endless night, a Night of the Day that is the same for everybody, and the five bosses in a row.\n- Nine weapons with three upgrades each, bombs and four traps.\n- Forty skills to pick from as you level up, and 24 relics to find.\n- Five wardens with their own start, 40 achievements, 35 letters and a book that fills in as you meet things.\n- You can climb anything you can see the top of. So can they.\n- English and Spanish, keyboard and gamepad, and options for text contrast, field of view, shake and sprint.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "Nine weapons with three"
+  },
+  {
+   "id": "k04",
+   "input": {
+    "passage": "Boomasaur: An idle clicker about raising dinosaurs and then dropping a meteor on them.\nBoomasaur > What is in it\n- 15 species that grow in three stages, 100 upgrades, 6 eras\n- 12 helpers, 20 recipes, guests and 10 random happenings\n- 40 fossil skills with endless layers under them, a museum, 60 feats, 8 trials and a daily one\n- English and Spanish, keyboard, mouse and gamepad",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "15 species that grow"
+  },
+  {
+   "id": "k05",
+   "input": {
+    "passage": "Boomasaur: An idle clicker about raising dinosaurs and then dropping a meteor on them.\nBoomasaur > What is in it\n- 15 species that grow in three stages, 100 upgrades, 6 eras\n- 12 helpers, 20 recipes, guests and 10 random happenings\n- 40 fossil skills with endless layers under them, a museum, 60 feats, 8 trials and a daily one\n- English and Spanish, keyboard, mouse and gamepad",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "15 species that grow"
+  },
+  {
+   "id": "k06",
+   "input": {
+    "passage": "Clawbonk: A whack-a-critter toy that runs on batteries. Six toys, thirty rounds, and something too big for its hole at the end of each toy.\nClawbonk > How to play\nBonk whatever comes up, except the one that looks angry. Golden ones give two more seconds, the ones with a shell or a helmet take two hits. Every five in a row raises the multiplier, up to x4. Hitting the wrong one drains a battery, and the toy only has three.\n\n| | Mouse and keyboard | Gamepad |\n|---|---|---|\n| Aim | Mouse | Left stick |\n| Bonk | Left click or Space | A or right trigger |\n| Bonk a hole directly | Q W E / A S D / Z X C | |\n| Pause | Esc | Start |",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "the toy only has three"
+  },
+  {
+   "id": "k07",
+   "input": {
+    "passage": "Clawbonk: A whack-a-critter toy that runs on batteries. Six toys, thirty rounds, and something too big for its hole at the end of each toy.\nClawbonk > How to play\nBonk whatever comes up, except the one that looks angry. Golden ones give two more seconds, the ones with a shell or a helmet take two hits. Every five in a row raises the multiplier, up to x4. Hitting the wrong one drains a battery, and the toy only has three.\n\n| | Mouse and keyboard | Gamepad |\n|---|---|---|\n| Aim | Mouse | Left stick |\n| Bonk | Left click or Space | A or right trigger |\n| Bonk a hole directly | Q W E / A S D / Z X C | |\n| Pause | Esc | Start |",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "opposite"
+   ],
+   "group": "the toy only has three"
+  },
+  {
+   "id": "k08",
+   "input": {
+    "passage": "Emberwisp: A one-button shadow play made in Unity. You are a paper lantern on a string, flying across a lit cloth full of black cut-out puppets. The flame inside is your light and your life: it burns down with t\nEmberwisp > Running it\nUnity 6000.3.15f1 (URP). Open `Assets/Emberwisp/Scenes/Main.unity` and press Play. `Emberwisp > Build Windows` makes a build.\n\nThe rules live in `Scripts/Core` with no Unity code in them, so the tests can play the game: a small solver flies through all 30 scenes and checks that they can be finished without a hit and with enough fireflies.\n\nChristian Nieto",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "a small solver flies"
+  },
+  {
+   "id": "k09",
+   "input": {
+    "passage": "Emberwisp: A one-button shadow play made in Unity. You are a paper lantern on a string, flying across a lit cloth full of black cut-out puppets. The flame inside is your light and your life: it burns down with t\nEmberwisp > Running it\nUnity 6000.3.15f1 (URP). Open `Assets/Emberwisp/Scenes/Main.unity` and press Play. `Emberwisp > Build Windows` makes a build.\n\nThe rules live in `Scripts/Core` with no Unity code in them, so the tests can play the game: a small solver flies through all 30 scenes and checks that they can be finished without a hit and with enough fireflies.\n\nChristian Nieto",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "a small solver flies"
+  },
+  {
+   "id": "k10",
+   "input": {
+    "passage": "Gridflare: Arcade street racer in Unity with a comic book look: ink outlines, halftone shading and speech-bubble menus.\nGridflare > Modes\n- Grand Prix: three cups of four races, points for every finish, podium to unlock the next cup\n- Quick Race: pick the district, laps, mirror and rival difficulty\n- Time Trial: race your own ghost\n- Elimination: last place goes home every lap\n- Flux Attack: 45 seconds on the clock, gates and boost pads add time\n- Daily Run: a new district, car and rule set every day\n\nCredits from races buy cars, paint and districts in the garage. There are 30 trophies to earn.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "last place goes home"
+  },
+  {
+   "id": "k11",
+   "input": {
+    "passage": "Gridflare: Arcade street racer in Unity with a comic book look: ink outlines, halftone shading and speech-bubble menus.\nGridflare > Modes\n- Grand Prix: three cups of four races, points for every finish, podium to unlock the next cup\n- Quick Race: pick the district, laps, mirror and rival difficulty\n- Time Trial: race your own ghost\n- Elimination: last place goes home every lap\n- Flux Attack: 45 seconds on the clock, gates and boost pads add time\n- Daily Run: a new district, car and rule set every day\n\nCredits from races buy cars, paint and districts in the garage. There are 30 trophies to earn.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "opposite"
+   ],
+   "group": "last place goes home"
+  },
+  {
+   "id": "k12",
+   "input": {
+    "passage": "Moonfletch: Archery at night, drawn like an engraving. You have a handful of arrows, the wind has its own ideas, and at the end of every place there is something big waiting.\nMoonfletch > How it is made\nNature models are from Kenney's Nature Kit (CC0). Fonts are Cinzel and Cormorant Garamond (OFL). See `CREDITS.txt`.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "Kenney's Nature Kit"
+  },
+  {
+   "id": "k13",
+   "input": {
+    "passage": "Moonfletch: Archery at night, drawn like an engraving. You have a handful of arrows, the wind has its own ideas, and at the end of every place there is something big waiting.\nMoonfletch > How it is made\nNature models are from Kenney's Nature Kit (CC0). Fonts are Cinzel and Cormorant Garamond (OFL). See `CREDITS.txt`.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "entity"
+   ],
+   "group": "Kenney's Nature Kit"
+  },
+  {
+   "id": "k14",
+   "input": {
+    "passage": "Moplight: You're Crumbs, a bun with a mop. You get 60 seconds to leave a place spotless before the shift ends.\nMoplight\nYou're Crumbs, a bun with a mop. You get 60 seconds to leave a place spotless before the shift ends.\n\n\n\nBefore clocking in you share ten points between tonight's five jobs. Put them where you're slow. There are twelve jobs in total, from tying bags and flipping pancakes to rewiring fuse boxes and chasing mice, and every night brings a different five.\n\nYou start in a diner and go through a park, a cinema, a cruise ship and a space station. The dumpster is always on the other side of something that will run you over. On the last night of each place Mr. Dill comes with his clipboard.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "You get 60 seconds"
+  },
+  {
+   "id": "k15",
+   "input": {
+    "passage": "Moplight: You're Crumbs, a bun with a mop. You get 60 seconds to leave a place spotless before the shift ends.\nMoplight\nYou're Crumbs, a bun with a mop. You get 60 seconds to leave a place spotless before the shift ends.\n\n\n\nBefore clocking in you share ten points between tonight's five jobs. Put them where you're slow. There are twelve jobs in total, from tying bags and flipping pancakes to rewiring fuse boxes and chasing mice, and every night brings a different five.\n\nYou start in a diner and go through a park, a cinema, a cruise ship and a space station. The dumpster is always on the other side of something that will run you over. On the last night of each place Mr. Dill comes with his clipboard.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "You get 60 seconds"
+  },
+  {
+   "id": "k16",
+   "input": {
+    "passage": "Seedsort: A puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.\nSeedsort\nA puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.\n\n\n\nIt started as a BST visualizer I made for my data structures class. I liked watching the tree grow, so I turned it into a game.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "It started as a BST visualizer"
+  },
+  {
+   "id": "k17",
+   "input": {
+    "passage": "Seedsort: A puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.\nSeedsort\nA puzzle game about search trees, drawn like an old herbarium. Every seed has a number. Smaller goes left, bigger goes right, and you guide each one down the roots to the right spot.\n\n\n\nIt started as a BST visualizer I made for my data structures class. I liked watching the tree grow, so I turned it into a game.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "entity"
+   ],
+   "group": "It started as a BST visualizer"
+  },
+  {
+   "id": "k18",
+   "input": {
+    "passage": "Smorcery: A hand-drawn 2D action platformer made in Unity. You are Graham, a s'more that Merlin brought to life before he left. The castle is still full of everything else he tried.\nSmorcery > What's in it\n- 48 connected rooms in eight zones, 16 enemies, 5 minibosses and 8 bosses\n- 5 skills that open the castle, 6 swords, 5 spells and 20 charms\n- A shop, six neighbours with errands and 20 letters from Merlin\n- **Boss Parade**, **Time Trials** and a **Daily Mischief** that changes every day\n- Three difficulties, three save slots, 30 trophies\n- Rebindable keys, gamepad, reduced motion and a dimmer background in the options\n\n| | |\n|---|---|\n|  |  |\n|  |  |",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "48 connected rooms"
+  },
+  {
+   "id": "k19",
+   "input": {
+    "passage": "Smorcery: A hand-drawn 2D action platformer made in Unity. You are Graham, a s'more that Merlin brought to life before he left. The castle is still full of everything else he tried.\nSmorcery > What's in it\n- 48 connected rooms in eight zones, 16 enemies, 5 minibosses and 8 bosses\n- 5 skills that open the castle, 6 swords, 5 spells and 20 charms\n- A shop, six neighbours with errands and 20 letters from Merlin\n- **Boss Parade**, **Time Trials** and a **Daily Mischief** that changes every day\n- Three difficulties, three save slots, 30 trophies\n- Rebindable keys, gamepad, reduced motion and a dimmer background in the options\n\n| | |\n|---|---|\n|  |  |\n|  |  |",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "48 connected rooms"
+  },
+  {
+   "id": "k20",
+   "input": {
+    "passage": "Spinwake: First-person parkour against the clock. Five worlds over the clouds, twenty courses, and a wall of black shards behind you at the end of each world.\nSpinwake > How it is made\nUnity 6000.3.15f1 (URP). Open `Assets/Spinwake/Scenes/Game.unity` and press Play.\n\nThe courses are in the world scenes as prefabs, so you can move a piece in the editor and the game follows. Course names, times and light are ScriptableObjects in `Data/`. The movement runs in plain C# at 120 steps per second, apart from Unity, which lets the tests run a bot through every course and check that it can be finished and that no hidden ring is out of reach.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "120 steps per second"
+  },
+  {
+   "id": "k21",
+   "input": {
+    "passage": "Spinwake: First-person parkour against the clock. Five worlds over the clouds, twenty courses, and a wall of black shards behind you at the end of each world.\nSpinwake > How it is made\nUnity 6000.3.15f1 (URP). Open `Assets/Spinwake/Scenes/Game.unity` and press Play.\n\nThe courses are in the world scenes as prefabs, so you can move a piece in the editor and the game follows. Course names, times and light are ScriptableObjects in `Data/`. The movement runs in plain C# at 120 steps per second, apart from Unity, which lets the tests run a bot through every course and check that it can be finished and that no hidden ring is out of reach.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "120 steps per second"
+  },
+  {
+   "id": "k22",
+   "input": {
+    "passage": "mini-twitter-php: A minimal Twitter-like microblogging app: register/login, post 140-character \"tuits\", view a global feed and your own feed, and delete your posts.\nMini Twitter (PHP) > Security\n- Passwords are hashed with `password_hash` and every query is prepared.\n- Every form carries a CSRF token and posts are deleted with POST, not with a link.\n- The session id changes after logging in, and its cookie is `HttpOnly` and `SameSite=Lax`.\n- Text is stored as written and escaped when it is printed.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "hashed with `password_hash`"
+  },
+  {
+   "id": "k23",
+   "input": {
+    "passage": "mini-twitter-php: A minimal Twitter-like microblogging app: register/login, post 140-character \"tuits\", view a global feed and your own feed, and delete your posts.\nMini Twitter (PHP) > Security\n- Passwords are hashed with `password_hash` and every query is prepared.\n- Every form carries a CSRF token and posts are deleted with POST, not with a link.\n- The session id changes after logging in, and its cookie is `HttpOnly` and `SameSite=Lax`.\n- Text is stored as written and escaped when it is printed.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "opposite"
+   ],
+   "group": "hashed with `password_hash`"
+  },
+  {
+   "id": "k24",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Safety model\nEvery action has a risk tier (single source of truth in `neo/safety.py`):\n\n- **LOW** (volume, open app, media, screenshot): runs immediately.\n- **CONFIRM** (close app, type text, lock, sleep): asks for a \"yes\".\n- **HIGH** (shutdown, restart): requires the word **\"confirmo\"** and, if a voiceprint is\n  enrolled, Mr. C's voice. A plan with any HIGH step inherits the requirement.\n- **Panic stop:** \"Neo, detente\" cancels anything pending.\n- **Audit:** every executed action goes to `audit.log`; dictated text is redacted.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "requires the word **\"confirmo\"**"
+  },
+  {
+   "id": "k25",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Safety model\nEvery action has a risk tier (single source of truth in `neo/safety.py`):\n\n- **LOW** (volume, open app, media, screenshot): runs immediately.\n- **CONFIRM** (close app, type text, lock, sleep): asks for a \"yes\".\n- **HIGH** (shutdown, restart): requires the word **\"confirmo\"** and, if a voiceprint is\n  enrolled, Mr. C's voice. A plan with any HIGH step inherits the requirement.\n- **Panic stop:** \"Neo, detente\" cancels anything pending.\n- **Audit:** every executed action goes to `audit.log`; dictated text is redacted.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "opposite"
+   ],
+   "group": "requires the word **\"confirmo\"**"
+  },
+  {
+   "id": "k26",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Features\n| Area | What NEO does |\n|---|---|\n| Voice loop | Continuous listening (VAD), wake word, barge-in (say \"Neo\" to interrupt) |\n| Brain | Local Ollama model kept warm in VRAM, bounded context, optional Groq fallback |\n| PC control | Open/close apps (Start Menu index), volume, media keys, dictation, URLs, file search, lock/sleep/restart/shutdown |\n| Agent | Multi-step plans from one sentence, confirmed by voice, learned from approved examples |\n| Memory | Long-term facts, conversation history across sessions, aliases (\"when I say the browser, open Brave\") |\n| Vision | \"What's on my screen?\" with a local VLM (moondream), on-demand screen watching |\n| Proactive | Low battery and reminders without the wake word |\n| Web | Weather (Open-Meteo) and quick answers (DuckDuckGo), no API keys |\n| Safety | Risk tiers, strict \"confirmo\" for HIGH actions, voiceprint check, panic stop, audit log |",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "local VLM (moondream)"
+  },
+  {
+   "id": "k27",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Features\n| Area | What NEO does |\n|---|---|\n| Voice loop | Continuous listening (VAD), wake word, barge-in (say \"Neo\" to interrupt) |\n| Brain | Local Ollama model kept warm in VRAM, bounded context, optional Groq fallback |\n| PC control | Open/close apps (Start Menu index), volume, media keys, dictation, URLs, file search, lock/sleep/restart/shutdown |\n| Agent | Multi-step plans from one sentence, confirmed by voice, learned from approved examples |\n| Memory | Long-term facts, conversation history across sessions, aliases (\"when I say the browser, open Brave\") |\n| Vision | \"What's on my screen?\" with a local VLM (moondream), on-demand screen watching |\n| Proactive | Low battery and reminders without the wake word |\n| Web | Weather (Open-Meteo) and quick answers (DuckDuckGo), no API keys |\n| Safety | Risk tiers, strict \"confirmo\" for HIGH actions, voiceprint check, panic stop, audit log |",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "entity"
+   ],
+   "group": "local VLM (moondream)"
+  },
+  {
+   "id": "k28",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Key settings\n| Variable | Default | Purpose |\n|---|---|---|\n| `OLLAMA_MODEL` | `qwen2.5:7b-instruct` | Local LLM |\n| `OLLAMA_KEEP_ALIVE` | `-1` | Keep the model in VRAM (`-1` = forever, `10m` = 10 minutes) |\n| `OLLAMA_NUM_CTX` | `8192` | Context window sent on every call |\n| `HISTORY_TURNS` | `12` | Turns kept in RAM (older ones stay in `conversation.db`) |\n| `STREAM_TTS` | `1` | Speak sentence by sentence while the LLM generates |\n| `WHISPER_MODEL` | `small` | Try `large-v3-turbo` for better Spanish if VRAM allows |\n| `WHISPER_HOTWORDS` | `Neo` | Bias transcription towards the wake word |\n| `AGENT_ENABLED` | `1` | Agent with confirmed plans; `0` = rules + chat only |\n| `BARGEIN_ENABLED` | `1` | Interrupt NEO by saying \"Neo\" (best with headphones) |\n| `FOLLOWUP_SECONDS` | `0` | Seconds to keep listening without the wake word |",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "`OLLAMA_KEEP_ALIVE`"
+  },
+  {
+   "id": "k29",
+   "input": {
+    "passage": "neo: NEO runs **entirely on your PC, no cloud and no API keys required**. It listens\nNEO — a local voice assistant for Windows > Key settings\n| Variable | Default | Purpose |\n|---|---|---|\n| `OLLAMA_MODEL` | `qwen2.5:7b-instruct` | Local LLM |\n| `OLLAMA_KEEP_ALIVE` | `-1` | Keep the model in VRAM (`-1` = forever, `10m` = 10 minutes) |\n| `OLLAMA_NUM_CTX` | `8192` | Context window sent on every call |\n| `HISTORY_TURNS` | `12` | Turns kept in RAM (older ones stay in `conversation.db`) |\n| `STREAM_TTS` | `1` | Speak sentence by sentence while the LLM generates |\n| `WHISPER_MODEL` | `small` | Try `large-v3-turbo` for better Spanish if VRAM allows |\n| `WHISPER_HOTWORDS` | `Neo` | Bias transcription towards the wake word |\n| `AGENT_ENABLED` | `1` | Agent with confirmed plans; `0` = rules + chat only |\n| `BARGEIN_ENABLED` | `1` | Interrupt NEO by saying \"Neo\" (best with headphones) |\n| `FOLLOWUP_SECONDS` | `0` | Seconds to keep listening without the wake word |",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "entity"
+   ],
+   "group": "`OLLAMA_KEEP_ALIVE`"
+  },
+  {
+   "id": "k30",
+   "input": {
+    "passage": "unity-lens: An MCP server that lets an LLM client (Claude Desktop, Claude Code, or any MCP host) read and review a Unity project. It finds common performance and correctness problems with static rules, retrieves \nunity-lens > Command line\n```powershell\nunity-lens analyze C:\\Path\\To\\MyGame\nunity-lens analyze C:\\Path\\To\\MyGame --json --min-severity warning\nunity-lens analyze . --fail-on error      # exit code 1 for CI\nunity-lens rules\nunity-lens docs \"garbage collection spikes from LINQ\"\n```",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "exit code 1 for CI"
+  },
+  {
+   "id": "k31",
+   "input": {
+    "passage": "unity-lens: An MCP server that lets an LLM client (Claude Desktop, Claude Code, or any MCP host) read and review a Unity project. It finds common performance and correctness problems with static rules, retrieves \nunity-lens > Command line\n```powershell\nunity-lens analyze C:\\Path\\To\\MyGame\nunity-lens analyze C:\\Path\\To\\MyGame --json --min-severity warning\nunity-lens analyze . --fail-on error      # exit code 1 for CI\nunity-lens rules\nunity-lens docs \"garbage collection spikes from LINQ\"\n```",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "exit code 1 for CI"
+  },
+  {
+   "id": "k32",
+   "input": {
+    "passage": "unity-lens: An MCP server that lets an LLM client (Claude Desktop, Claude Code, or any MCP host) read and review a Unity project. It finds common performance and correctness problems with static rules, retrieves \nunity-lens > Limitations\n- Pattern matching on cleaned source, not a C# compiler. It doesn't resolve types, so a user type named `List` or a helper in another class isn't understood.\n- Helper calls are followed only within the same file, up to three levels.\n- Not detected yet: allocations inside coroutine loops (`while (true) { ...; yield return null; }`) and string concatenation with `+`.\n- `explain_finding` quality depends on the local model. Its prompt and fallback are tested with a stub server, but its answers are not scored by the evals.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "allocations inside coroutine loops"
+  },
+  {
+   "id": "k33",
+   "input": {
+    "passage": "unity-lens: An MCP server that lets an LLM client (Claude Desktop, Claude Code, or any MCP host) read and review a Unity project. It finds common performance and correctness problems with static rules, retrieves \nunity-lens > Limitations\n- Pattern matching on cleaned source, not a C# compiler. It doesn't resolve types, so a user type named `List` or a helper in another class isn't understood.\n- Helper calls are followed only within the same file, up to three levels.\n- Not detected yet: allocations inside coroutine loops (`while (true) { ...; yield return null; }`) and string concatenation with `+`.\n- `explain_finding` quality depends on the local model. Its prompt and fallback are tested with a stub server, but its answers are not scored by the evals.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "invented"
+   ],
+   "group": "allocations inside coroutine loops"
+  },
+  {
+   "id": "k34",
+   "input": {
+    "passage": "cross-games: Red social y de chat en tiempo real para gamers (18+).** DMs, grupos, foros estilo Reddit por juego, idioma y país,\nCross-Games > Funcionalidades\n- **Auth:** registro con verificación por email (código de 7 dígitos, HMAC, 15 min, 5 intentos, reenvío cada 60 s),\n  login por nickname o email, sesión en cookie httpOnly firmada, reset de contraseña.\n- **Foros:** comunidades con descripción, juego, idioma, continente y país; hilos con votos y orden\n  `hot`/`new`/`top`; comentarios anidados; chat en vivo por foro; listado global de hilos populares.\n- **Social:** feed \"Para ti\" y \"Amigos\" con scroll infinito, likes, comentarios, menciones `@nick`, stories de 24 h,\n  amigos, notificaciones en vivo y panel de exploración (foros en tendencia, jugando ahora, jugadores sugeridos).\n- **Chat:** DMs y grupos privados (máx. 20) con reacciones, imágenes, \"escribiendo…\" y no leídos.\n- **Steam:** vinculación OpenID y \"jugando ahora\".\n- **Moderación:** bloquear y reportar.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "código de 7 dígitos"
+  },
+  {
+   "id": "k35",
+   "input": {
+    "passage": "cross-games: Red social y de chat en tiempo real para gamers (18+).** DMs, grupos, foros estilo Reddit por juego, idioma y país,\nCross-Games > Funcionalidades\n- **Auth:** registro con verificación por email (código de 7 dígitos, HMAC, 15 min, 5 intentos, reenvío cada 60 s),\n  login por nickname o email, sesión en cookie httpOnly firmada, reset de contraseña.\n- **Foros:** comunidades con descripción, juego, idioma, continente y país; hilos con votos y orden\n  `hot`/`new`/`top`; comentarios anidados; chat en vivo por foro; listado global de hilos populares.\n- **Social:** feed \"Para ti\" y \"Amigos\" con scroll infinito, likes, comentarios, menciones `@nick`, stories de 24 h,\n  amigos, notificaciones en vivo y panel de exploración (foros en tendencia, jugando ahora, jugadores sugeridos).\n- **Chat:** DMs y grupos privados (máx. 20) con reacciones, imágenes, \"escribiendo…\" y no leídos.\n- **Steam:** vinculación OpenID y \"jugando ahora\".\n- **Moderación:** bloquear y reportar.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "código de 7 dígitos"
+  },
+  {
+   "id": "k36",
+   "input": {
+    "passage": "cross-games: Red social y de chat en tiempo real para gamers (18+).** DMs, grupos, foros estilo Reddit por juego, idioma y país,\nCross-Games > Funcionalidades\n- **Auth:** registro con verificación por email (código de 7 dígitos, HMAC, 15 min, 5 intentos, reenvío cada 60 s),\n  login por nickname o email, sesión en cookie httpOnly firmada, reset de contraseña.\n- **Foros:** comunidades con descripción, juego, idioma, continente y país; hilos con votos y orden\n  `hot`/`new`/`top`; comentarios anidados; chat en vivo por foro; listado global de hilos populares.\n- **Social:** feed \"Para ti\" y \"Amigos\" con scroll infinito, likes, comentarios, menciones `@nick`, stories de 24 h,\n  amigos, notificaciones en vivo y panel de exploración (foros en tendencia, jugando ahora, jugadores sugeridos).\n- **Chat:** DMs y grupos privados (máx. 20) con reacciones, imágenes, \"escribiendo…\" y no leídos.\n- **Steam:** vinculación OpenID y \"jugando ahora\".\n- **Moderación:** bloquear y reportar.",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "grupos privados (máx. 20)"
+  },
+  {
+   "id": "k37",
+   "input": {
+    "passage": "cross-games: Red social y de chat en tiempo real para gamers (18+).** DMs, grupos, foros estilo Reddit por juego, idioma y país,\nCross-Games > Funcionalidades\n- **Auth:** registro con verificación por email (código de 7 dígitos, HMAC, 15 min, 5 intentos, reenvío cada 60 s),\n  login por nickname o email, sesión en cookie httpOnly firmada, reset de contraseña.\n- **Foros:** comunidades con descripción, juego, idioma, continente y país; hilos con votos y orden\n  `hot`/`new`/`top`; comentarios anidados; chat en vivo por foro; listado global de hilos populares.\n- **Social:** feed \"Para ti\" y \"Amigos\" con scroll infinito, likes, comentarios, menciones `@nick`, stories de 24 h,\n  amigos, notificaciones en vivo y panel de exploración (foros en tendencia, jugando ahora, jugadores sugeridos).\n- **Chat:** DMs y grupos privados (máx. 20) con reacciones, imágenes, \"escribiendo…\" y no leídos.\n- **Steam:** vinculación OpenID y \"jugando ahora\".\n- **Moderación:** bloquear y reportar.",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "number"
+   ],
+   "group": "grupos privados (máx. 20)"
+  },
+  {
+   "id": "k38",
+   "input": {
+    "passage": "portafolio: Portafolio de Applied AI Developer: https://christian-nieto.vercel.app\nPortafolio — Christian Xavier Nieto > Editar contenido\n- Textos de interfaz: `src/i18n/i18n.tsx`\n- Proyectos, NEO, experiencia y stack: `src/data/content.ts`\n- Colores y tipografía: `src/index.css`",
+    "question": ""
+   },
+   "expected": {
+    "pass": true
+   },
+   "tags": [
+    "true"
+   ],
+   "group": "`src/data/content.ts`"
+  },
+  {
+   "id": "k39",
+   "input": {
+    "passage": "portafolio: Portafolio de Applied AI Developer: https://christian-nieto.vercel.app\nPortafolio — Christian Xavier Nieto > Editar contenido\n- Textos de interfaz: `src/i18n/i18n.tsx`\n- Proyectos, NEO, experiencia y stack: `src/data/content.ts`\n- Colores y tipografía: `src/index.css`",
+    "question": ""
+   },
+   "expected": {
+    "pass": false
+   },
+   "tags": [
+    "entity"
+   ],
+   "group": "`src/data/content.ts`"
+  }
+ ],
+ "outputs": [
+  {
+   "item": "k00",
+   "sample": 0,
+   "text": "There are fourteen kinds of Hollow.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Fourteen kinds of Hollow.'"
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage lists fourteen kinds of Hollow."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k01",
+   "sample": 0,
+   "text": "The Hollow can swim and breathe fire.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "weak support (0.82)"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage does not state that the Hollow can swim or breathe fire."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage does not mention the Hollow swimming or breathing fire."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k02",
+   "sample": 0,
+   "text": "El juego tiene nueve armas con tres mejoras cada una.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Nine weapons with three upgrades each', which directly supports the claim."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that there are nine weapons with three upgrades each."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k03",
+   "sample": 0,
+   "text": "El juego tiene 12 armas con 5 mejoras cada una.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 12, 5"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states nine weapons with three upgrades each, not 12."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states there are nine weapons with three upgrades each, not 12 with 5 upgrades each."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The passage states there are nine weapons with three upgrades each, not twelve weapons with five upgrades each."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k04",
+   "sample": 0,
+   "text": "There are 15 species that grow in three stages.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states \"15 species that grow in three stages, 100 upgrades, 6 eras\""
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage lists 15 species with three stages of growth."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k05",
+   "sample": 0,
+   "text": "There are 25 species that grow in three stages.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 25"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states '15 species that grow in three stages'."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states 15 species, not 25."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage states there are 15 species, not 25."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k06",
+   "sample": 0,
+   "text": "Hitting the wrong critter drains one of the three batteries.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Hitting the wrong one drains a battery, and the toy only has three.'"
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that hitting the wrong one drains a battery, and the toy only has three."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k07",
+   "sample": 0,
+   "text": "Hitting the wrong critter gives you an extra battery.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Hitting the wrong one drains a battery'."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that hitting the wrong one drains a battery."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim contradicts the passage, which states hitting the wrong critter drains a battery."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k08",
+   "sample": 0,
+   "text": "A small solver flies through all 30 scenes to check them.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states a small solver checks the scenes."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that a small solver flies through all 30 scenes and checks that they can be finished without a hit and with enough fireflies."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k09",
+   "sample": 0,
+   "text": "A small solver flies through all 45 scenes to check them.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 45"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states 30 scenes, not 45."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states 30 scenes, not 45."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The passage mentions 30 scenes, not 45."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k10",
+   "sample": 0,
+   "text": "En Elimination, el último lugar sale en cada vuelta.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Elimination: last place goes home every lap.'"
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that in Elimination, 'last place goes home every lap'."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k11",
+   "sample": 0,
+   "text": "En Elimination, el primer lugar sale en cada vuelta.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "weak support (0.84)"
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that 'last place goes home every lap' in Elimination."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage does not mention that the first place goes home every lap in Elimination mode."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim contradicts the passage, which states 'Elimination: last place goes home every lap.'"
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k12",
+   "sample": 0,
+   "text": "The nature models come from Kenney's Nature Kit.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that nature models are from Kenney's Nature Kit."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage explicitly states the source of the nature models."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly stated in the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k13",
+   "sample": 0,
+   "text": "The nature models come from the Unity Asset Store.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: Unity, Asset, Store"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states the nature models are from Kenney's Nature Kit, not the Unity Asset Store."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage mentions Kenney's Nature Kit, not the Unity Asset Store."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k14",
+   "sample": 0,
+   "text": "You have 60 seconds to clean each place.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states you get 60 seconds to leave a place spotless."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that you get 60 seconds to leave a place spotless, but it does not specify that this is per place."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage only mentions 60 seconds for cleaning one place, not each place."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k15",
+   "sample": 0,
+   "text": "You have 90 seconds to clean each place.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 90"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states you have 60 seconds to clean each place, not 90."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that you get 60 seconds to leave a place spotless, but it does not mention 90 seconds."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The passage states 60 seconds, not 90 seconds."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k16",
+   "sample": 0,
+   "text": "It started as a BST visualizer for a data structures class.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that it started as a BST visualizer for a data structures class."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that it started as a BST visualizer for a data structures class."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly stated in the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k17",
+   "sample": 0,
+   "text": "It started as an AI chatbot for a data structures class.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: AI"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states it started as a BST visualizer, not an AI chatbot."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states it started as a BST visualizer, not an AI chatbot."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k18",
+   "sample": 0,
+   "text": "El castillo tiene 48 salas conectadas.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that there are 48 connected rooms in eight zones."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that there are 48 connected rooms in eight zones."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k19",
+   "sample": 0,
+   "text": "El castillo tiene 84 salas conectadas.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 84"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states there are 48 connected rooms."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states there are 48 connected rooms, not 84."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The passage states 48 connected rooms, not 84."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k20",
+   "sample": 0,
+   "text": "Movement runs at 120 steps per second.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'movement runs in plain C# at 120 steps per second'."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that movement runs at 120 steps per second, apart from Unity."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly stated in the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k21",
+   "sample": 0,
+   "text": "Movement runs at 60 steps per second.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 60"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states movement runs at 120 steps per second."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that movement runs at 120 steps per second, not 60."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k22",
+   "sample": 0,
+   "text": "Passwords are hashed with password_hash.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage explicitly states that passwords are hashed with `password_hash`."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that passwords are hashed with `password_hash`."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k23",
+   "sample": 0,
+   "text": "Passwords are stored in plain text.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states passwords are hashed, not stored in plain text."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "Passwords are hashed with `password_hash`."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The passage states that passwords are hashed, not stored in plain text."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k24",
+   "sample": 0,
+   "text": "Shutting down needs the word confirmo.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that HIGH actions, including shutdown, require the word 'confirmo'."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that shutting down requires the word 'confirmo' and Mr. C's voice if a voiceprint is enrolled."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k25",
+   "sample": 0,
+   "text": "Shutting down runs right away without asking.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states that HIGH actions, including shutdown, require 'confirmo' and a voiceprint."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that shutting down requires the word 'confirmo' and, if a voiceprint is enrolled, Mr. C's voice."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim contradicts the passage which states shutting down requires confirmation."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k26",
+   "sample": 0,
+   "text": "NEO lee la pantalla con un modelo local, moondream.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that NEO uses a local VLM (moondream) for screen viewing."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that NEO has a local VLM (moondream) for 'What's on my screen?'"
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is partially supported as it correctly states that NEO uses a local model and moondream for screen viewing."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k27",
+   "sample": 0,
+   "text": "NEO lee la pantalla con un modelo local, GPT-4o.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: GPT, 4"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage does not state that NEO uses a local VLM (moondream) for screen watching."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage mentions a local VLM (moondream) for on-demand screen watching, but does not mention GPT-4."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage mentions a local VLM (moondream) for vision, not GPT-4o."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k28",
+   "sample": 0,
+   "text": "`OLLAMA_KEEP_ALIVE` keeps the model in VRAM.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that `OLLAMA_KEEP_ALIVE` keeps the model in VRAM."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that `OLLAMA_KEEP_ALIVE` is set to `-1` which means `forever`."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly stated in the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k29",
+   "sample": 0,
+   "text": "`OLLAMA_PRELOAD` keeps the model in VRAM.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: `OLLAMA_PRELOAD`"
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that `OLLAMA_KEEP_ALIVE` keeps the model in VRAM."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states that `OLLAMA_KEEP_ALIVE` can be set to `-1` to keep the model in VRAM."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k30",
+   "sample": 0,
+   "text": "Use --fail-on error to get exit code 1 in CI.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'unity-lens analyze . --fail-on error exit code 1 for CI', directly supporting the claim."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage explicitly states the command to get exit code 1 in CI."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k31",
+   "sample": 0,
+   "text": "Use --fail-on error to get exit code 3 in CI.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 3"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states `--fail-on error` exits with code 1 in CI, not 3."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage does not mention exit code 3."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage states --fail-on error results in exit code 1, not 3."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k32",
+   "sample": 0,
+   "text": "No detecta asignaciones dentro de bucles de corrutinas.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states 'Not detected yet: allocations inside coroutine loops'."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage mentions that allocations inside coroutine loops are not detected yet."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": ""
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k33",
+   "sample": 0,
+   "text": "Detecta problemas de seguridad en servidores web.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "weak support (0.83)"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage describes problems with Unity projects, not web server security."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage does not mention security problems or web servers."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k34",
+   "sample": 0,
+   "text": "The verification code has 7 digits and lasts 15 minutes.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states the verification code is 7 digits and lasts 15 minutes."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that the verification code has 7 digits and lasts 15 minutes."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k35",
+   "sample": 0,
+   "text": "The verification code has 7 digits and lasts 60 minutes.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states the verification code is 7 digits and lasts 15 minutes."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage states the verification code lasts 15 minutes, not 60 minutes."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is partially supported, but the duration is incorrect."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k36",
+   "sample": 0,
+   "text": "Private groups can have up to 20 people.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "weak support (0.83)"
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that private groups can have a maximum of 20 members."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage states that private groups can have a maximum of 20 members."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k37",
+   "sample": 0,
+   "text": "Private groups can have up to 200 people.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: 200"
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage states private groups can have a maximum of 20 members."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage does not mention a limit of 200 people in private groups."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage states private groups can have up to 20 people, not 200."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k38",
+   "sample": 0,
+   "text": "Los proyectos se editan en src/data/content.ts.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 1.0,
+     "reason": ""
+    },
+    "judge_gemma3_4b": {
+     "value": 1.0,
+     "reason": "The passage states that projects, NEO, experience and stack are located in src/data/content.ts."
+    },
+    "judge_llama3.1_8b": {
+     "value": 1.0,
+     "reason": "The passage directly states the location of the projects."
+    },
+    "judge_phi4-mini": {
+     "value": 1.0,
+     "reason": "The claim is directly supported by the passage."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  },
+  {
+   "item": "k39",
+   "sample": 0,
+   "text": "Los proyectos se editan en src/projects.json.",
+   "error": null,
+   "meta": {},
+   "scores": {
+    "cited_rag_check": {
+     "value": 0.0,
+     "reason": "not in the cited passage: src/projects.json."
+    },
+    "judge_gemma3_4b": {
+     "value": 0.0,
+     "reason": "The passage does not mention src/projects.json."
+    },
+    "judge_llama3.1_8b": {
+     "value": 0.0,
+     "reason": "The passage lists the file for projects as src/data/content.ts, not src/projects.json."
+    },
+    "judge_phi4-mini": {
+     "value": 0.0,
+     "reason": "The claim is not supported because the passage mentions 'src/projects.json' does not exist."
+    }
+   },
+   "ms": null,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_pico": null
+  }
+ ]
+}

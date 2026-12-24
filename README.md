@@ -110,6 +110,17 @@ A new version of the judge loses its calibration.
 
 There are no results with real labels yet. `evals/faithfulness` makes the claims to label from the answers of [cited-rag](https://github.com/cxnieto/cited-rag), whose own check is the score to beat.
 
+Before labelling, each judge is tried on 40 claims whose answer is known: 20 true sentences and 20 altered copies, written for cited-rag. **These are not human labels**, so they only say if a judge is worth calibrating:
+
+| Judge | Right | Kappa, 95% interval | True ones accepted | Altered ones rejected | Opposites rejected |
+|---|---:|---|---:|---:|---:|
+| Check of cited-rag, no model | 35/40 | 0.75 (0.53 to 0.95) | 19/20 | 16/20 | 1/4 |
+| `gemma3:4b` | 36/40 | 0.80 (0.61 to 0.95) | 20/20 | 16/20 | 2/4 |
+| `llama3.1:8b` | 38/40 | 0.90 (0.75 to 1.00) | 18/20 | 20/20 | 4/4 |
+| `phi4-mini` | 38/40 | 0.90 (0.75 to 1.00) | 18/20 | 20/20 | 4/4 |
+
+The intervals overlap, so 40 claims don't prove that one is better. The models ran with Ollama in GitHub Actions ([table by kind of change](evals/faithfulness/known.md)).
+
 ## Stop a bad change in CI
 
 ```powershell
