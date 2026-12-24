@@ -75,3 +75,14 @@ jobs:
       - run: spanbook gate evals/gate/accepted.json evals/gate/same.json --evaluator right
       - run: |
           if spanbook gate evals/gate/accepted.json evals/gate/worse.json --evaluator right; then exit 1; fi
+
+  retrieval:
+    # Hit@k and MRR against the table that cited-rag calculates with its own code.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: git clone -q https://github.com/cxnieto/cited-rag ../cited-rag && git -C ../cited-rag checkout -q ce58ed3
+      - run: pip install -e "./sdk[evals]" -e ../cited-rag
+      - run: python evals/retrieval.py | tee -a "$GITHUB_STEP_SUMMARY"
