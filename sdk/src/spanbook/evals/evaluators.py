@@ -13,7 +13,7 @@ from evalgate.suite import CHECKS, _fill_spec, fill
 
 from .model import ModelError, Reply
 
-KINDS = ("rule", "tool_call", "hit", "mrr", "refusal", "judge")
+KINDS = ("rule", "tool_call", "hit", "mrr", "refusal", "judge", "external")
 
 FAITHFUL = """You check if a claim is supported by a passage. Use only the passage, not what you know.
 
@@ -121,6 +121,11 @@ def _refusal(config: dict, item: dict, output: dict, _) -> Score:
     refused = config.get("marker", "NOT_FOUND") in output["text"]
     answerable = item.get("expected", {}).get("answerable", True)
     return Score(float(refused != answerable), "refused" if refused else "answered")
+
+
+def _external(config: dict, item: dict, output: dict, _) -> Score:
+    """Something of your own. Its scores come with an imported run, and `config` has to say its version."""
+    return Score(None, "it is scored outside spanbook")
 
 
 def _judge(config: dict, item: dict, output: dict, model: Callable[..., Reply] | None) -> Score:

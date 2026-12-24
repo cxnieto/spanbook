@@ -60,6 +60,8 @@ class Span:
     __slots__ = ("client", "data", "_begin", "_token", "_done", "capture")
 
     def __init__(self, client: Client, name: str, kind: str, parent: Span | None, capture: bool | None, attrs: dict):
+        now, began = time.perf_counter_ns(), attrs.pop("began", None)
+        self._begin = now if began is None else int(began * 1e9)
         if kind not in KINDS:
             raise ValueError(f"unknown kind {kind!r}, use one of {', '.join(KINDS)}")
         self.client = client
@@ -71,11 +73,10 @@ class Span:
             "name": name,
             "kind": kind,
             "status": "ok",
-            "start_ns": time.time_ns(),
+            "start_ns": time.time_ns() - (now - self._begin),
         }
         self._token, self._done = None, False
         self.set(**attrs)
-        self._begin = time.perf_counter_ns()
 
     def set(self, **values: Any) -> Span:
         """Known fields go in their own column, `input` and `output` only if capture is on, the rest in attributes."""
@@ -97,11 +98,18 @@ class Span:
     def elapsed_ms(self) -> float:
         return (time.perf_counter_ns() - self._begin) / 1e6
 
-    def end(self, status: str | None = None, error: BaseException | str | None = None, **values: Any) -> None:
+    def end(
+        self,
+        status: str | None = None,
+        error: BaseException | str | None = None,
+        ended: float | None = None,
+        **values: Any,
+    ) -> None:
+        """`ended` is a value of `time.perf_counter()`, for work that finished before now."""
         if self._done:
             return
         self._done = True
-        self.data["duration_ns"] = time.perf_counter_ns() - self._begin
+        self.data["duration_ns"] = max(0, (time.perf_counter_ns() if ended is None else int(ended * 1e9)) - self._begin)
         self.set(**values)
         if error is not None:
             self.data["error"] = f"{type(error).__name__}: {error}" if isinstance(error, BaseException) else error
@@ -161,7 +169,7 @@ class Client:
         return self.start(name, kind, **options)
 
     def trace(self, name: str, session: str | None = None, capture: bool | None = None, **attrs) -> Span:
-        """A new trace, even inside another one."""
+        """A new trace, even inside another one. With `began=time.perf_counter()` a span can start in the past."""
         return Span(self, name, "trace", None, capture, {"session": session, **attrs})
 
     def observe(self, name: str | None = None, kind: str = "stage"):

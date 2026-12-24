@@ -59,6 +59,7 @@ def measure(calls: int, messages: list[dict], url: str, pause: float = 0.001) ->
     client = Client("bench", url, capture=True, retries=0, timeout=2)
     traced = wrap_ollama(plain, client)
     clock, off, on = time.perf_counter_ns, [], []
+    began = clock()
     for i in range(calls):
         for target, times in ((plain, off), (traced, on)) if i % 2 else ((traced, on), (plain, off)):
             start = clock()
@@ -66,13 +67,14 @@ def measure(calls: int, messages: list[dict], url: str, pause: float = 0.001) ->
             times.append(clock() - start)
         if pause and i % 10 == 0:
             time.sleep(pause)
+    rate = calls / ((clock() - began) / 1e9)
     start = clock()
     client.close(timeout=5)
     closing = (clock() - start) / 1e6
     off.sort(), on.sort()
     base = _at(off, 0.5)
     added = {name: _at(on, q) - base for name, q in (("p50", 0.5), ("p95", 0.95), ("p99", 0.99))}
-    return added | {"calls": calls, "undelivered": calls - client.sent, "close_ms": closing}
+    return added | {"calls": calls, "undelivered": calls - client.sent, "close_ms": closing, "rate": rate}
 
 
 def memory_per_span(messages: list[dict]) -> float:
@@ -105,14 +107,15 @@ def main(ns) -> int:
     memory = memory_per_span([{"role": "user", "content": "x" * 4096} for _ in range(8)])
 
     print(f"{platform.python_implementation()} {platform.python_version()}, {machine()}, commit {commit() or '?'}\n")
-    print("| Server | Input | Calls | p50 | p95 | p99 | Not delivered | Closing |")
+    print("| Server | Input | Calls per second | p50 | p95 | p99 | Not delivered | Closing |")
     print("|---|---|---:|---:|---:|---:|---:|---:|")
     for r in rows:
         print(
-            f"| {r['server']} | {r['input']} | {r['calls']:,} | {r['p50']:.1f} µs | {r['p95']:.1f} µs | "
-            f"{r['p99']:.1f} µs | {r['undelivered']:,} | {r['close_ms']:.0f} ms |"
+            f"| {r['server']} | {r['input']} | {r['rate']:,.0f} | {r['p50']:.1f} µs | {r['p95']:.1f} µs | "
+            f"{r['p99']:.1f} µs | {r['undelivered'] / r['calls']:.0%} | {r['close_ms']:.0f} ms |"
         )
-    print(f"\nTime added to each call. A span waiting to be sent holds {memory / 1024:.1f} KB besides its text.")
+    print("\nTime added to each call. At this rate the queue of 5,000 can fill up, and the rest is lost.")
+    print(f"A span waiting to be sent holds {memory / 1024:.1f} KB besides its text.")
     if ns.json:
         body = {"python": platform.python_version(), "machine": machine(), "commit": commit()}
         body |= {"memory_per_span_bytes": memory, "rows": rows}

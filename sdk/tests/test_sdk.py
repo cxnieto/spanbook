@@ -271,3 +271,15 @@ def test_the_sdk_needs_nothing_else():
     code = "import sys, spanbook; print([m for m in sys.modules if m.split('.')[0] in ('evalgate', 'yaml', 'numpy')])"
     assert subprocess.run([sys.executable, "-c", code], capture_output=True, text=True).stdout.strip() == "[]"
     assert spanbook.__version__
+
+
+def test_work_that_happened_before(client, server):
+    began = time.perf_counter() - 2
+    root = client.trace("turn", began=began)
+    client.start("stt", parent=root, began=began).end(ended=began + 0.5)
+    root.end()
+    spans = sent(client, server)
+    assert spans["stt"]["duration_ns"] == pytest.approx(5e8, rel=1e-3)
+    assert spans["turn"]["duration_ns"] >= 2e9
+    assert abs(spans["turn"]["start_ns"] - spans["stt"]["start_ns"]) < 5e7
+    assert abs(time.time_ns() - 2e9 - spans["turn"]["start_ns"]) < 1e9
