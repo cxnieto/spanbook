@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spanbook"
+version = "0.1.0"
+description = "Tracing SDK, evaluators and CI gate for LLM apps. The tracing part has no dependencies."
+license = "MIT"
+authors = [{ name = "Christian Xavier Nieto" }]
+requires-python = ">=3.12"
+dependencies = []
+keywords = ["llm", "tracing", "observability", "evals", "ci"]
+
+[project.optional-dependencies]
+evals = ["evalgate @ git+https://github.com/cxnieto/evalgate@702fe42f24ca8ed06c496472f4bc6415c7254548"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+spanbook = "spanbook.cli:main"
+
+[project.urls]
+Repository = "https://github.com/cxnieto/spanbook"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spanbook"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
