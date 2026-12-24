@@ -1,0 +1,85 @@
+name: judges
+
+# Writes the answers that a person labels and scores them with several judges, on real models. Takes hours, so it
+# starts by hand. The result is an artifact to commit in evals/faithfulness/data.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CITED_RAG: ce58ed3
+
+jobs:
+  answers:
+    strategy:
+      fail-fast: false
+      matrix: { model: ["qwen2.5:1.5b", "qwen2.5:7b", "llama3.2:3b"] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: git clone -q https://github.com/cxnieto/cited-rag ../cited-rag && git -C ../cited-rag checkout -q $CITED_RAG
+      - run: pip install -e "./sdk[evals]" -e ../cited-rag
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull "${{ matrix.model }}"
+      - run: python evals/faithfulness/build.py answers --model "${{ matrix.model }}" --out answers/answers.json
+      - run: echo "NAME=$(echo '${{ matrix.model }}' | tr ':' '_')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: "answers-${{ env.NAME }}", path: answers }
+
+  claims:
+    needs: answers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: git clone -q https://github.com/cxnieto/cited-rag ../cited-rag && git -C ../cited-rag checkout -q $CITED_RAG
+      - run: pip install -e "./sdk[evals]" -e ../cited-rag
+      - uses: actions/download-artifact@v4
+        with: { pattern: "answers-*", path: answers }
+      - run: python evals/faithfulness/build.py claims
+      - uses: actions/upload-artifact@v4
+        with: { name: claims, path: evals/faithfulness/data }
+
+  judge:
+    needs: claims
+    strategy:
+      fail-fast: false
+      matrix: { model: ["gemma3:4b", "llama3.1:8b", "phi4-mini"] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e "./sdk[evals]"
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull "${{ matrix.model }}"
+      - uses: actions/download-artifact@v4
+        with: { name: claims, path: evals/faithfulness/data }
+      - run: python evals/faithfulness/build.py judge --model "${{ matrix.model }}" --out judges/judge.json
+      - run: echo "NAME=$(echo '${{ matrix.model }}' | tr ':' '_')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: "judge-${{ env.NAME }}", path: judges }
+
+  report:
+    needs: judge
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e "./sdk[evals]"
+      - uses: actions/download-artifact@v4
+        with: { name: claims, path: evals/faithfulness/data }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "judge-*", path: judges }
+      - run: python evals/faithfulness/build.py merge && python evals/faithfulness/report.py --write | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: faithfulness, path: evals/faithfulness }
