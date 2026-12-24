@@ -65,6 +65,8 @@ Some things I learned from the first app I connected, [NEO](https://github.com/c
 
 Time added to each call, on a Linux virtual machine with 2 CPUs and Python 3.13. With the server slow or off it is about the same, because the app only puts the span in a queue. If the queue of 5,000 is full, new spans are lost and counted, and the panel says it. This test makes thousands of calls per second, so it lost about 20% of them with 1 and 32 KB.
 
+On the Windows machine of GitHub Actions, with 32 KB, it was 13.0 µs, 30.2 µs and 49.5 µs, and nothing was lost.
+
 On that machine the server stored 4,240 spans per second, and with 100,000 of them the overview took 93 ms (`python evals/load.py`).
 
 ## Compare prompts
@@ -81,6 +83,8 @@ Datasets, prompts and evaluators have versions that never change. Two runs can o
 | `refusal` | It said there is no answer when there is none, and only then |
 | `judge` | Another model says that the claim is supported by the passage |
 | `external` | Your own code said so, in an imported run |
+
+`hit` and `mrr` give the same 12 numbers as the code of cited-rag on its 54 questions. CI checks it (`python evals/retrieval.py`).
 
 The test is paired, case by case, with the statistics of [evalgate](https://github.com/cxnieto/evalgate). Several versions of one question can share a `group`, and then they count once. With several candidates, p is corrected with Holm. Every comparison says how small a change could go unnoticed.
 
