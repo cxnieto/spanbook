@@ -4,15 +4,19 @@ name: judges
 # starts by hand. When it ends, start `publish-judges` with the number of this run.
 on:
   workflow_dispatch:
+    inputs:
+      answers_run: { description: Take the answers of this earlier run, required: false }
 
 permissions:
   contents: read
+  actions: read
 
 env:
   CITED_RAG: ce58ed3
 
 jobs:
   answers:
+    if: ${{ !inputs.answers_run }}
     strategy:
       fail-fast: false
       matrix: { model: ["qwen2.5:1.5b", "qwen2.5:7b", "llama3.2:3b"] }
@@ -36,6 +40,7 @@ jobs:
 
   claims:
     needs: answers
+    if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,13 +49,14 @@ jobs:
       - run: git clone -q https://github.com/cxnieto/cited-rag ../cited-rag && git -C ../cited-rag checkout -q $CITED_RAG
       - run: pip install -e "./sdk[evals]" -e ../cited-rag
       - uses: actions/download-artifact@v4
-        with: { pattern: "answers-*", path: answers }
+        with: { pattern: "answers-*", path: answers, run-id: "${{ inputs.answers_run || github.run_id }}", github-token: "${{ github.token }}" }
       - run: python evals/faithfulness/build.py claims
       - uses: actions/upload-artifact@v4
         with: { name: claims, path: evals/faithfulness/data }
 
   judge:
     needs: claims
+    if: ${{ !cancelled() && needs.claims.result == 'success' }}
     strategy:
       fail-fast: false
       matrix: { model: ["gemma3:4b", "llama3.1:8b", "phi4-mini"] }

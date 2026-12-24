@@ -3,7 +3,8 @@
     python evals/faithfulness/build.py answers --cited-rag ../cited-rag --model qwen2.5:7b --out answers/a.json
     python evals/faithfulness/build.py claims --cited-rag ../cited-rag --answers answers --out data
 
-A claim is one sentence of an answer, next to the passages it cites. The answers come from cited-rag, before its own
+A claim is one sentence of an answer, next to the passages it cites, or next to all the ones the model was given if it
+cites none. The answers come from cited-rag, before its own
 checks remove the sentences it does not trust, so that there are bad ones too.
 """
 
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -68,13 +70,24 @@ def as_run(name: str, claims: list[dict], results: list[tuple[bool, str]]) -> di
     return run
 
 
+def tidy(sentence: str) -> str:
+    """The sentence without its citations and without the punctuation they leave behind."""
+    text = " ".join(re.sub(r"\[\d+\]", "", sentence).split())
+    return re.sub(r"(?:\s*[,;:])*\s*([.!?])$", r"\1", re.sub(r"\s+([.,;:!?])", r"\1", text)).strip()
+
+
+def whole(text: str) -> bool:
+    """Leaves out pieces that nobody could judge, such as the end of a command cut at its dot."""
+    return len(re.findall(r"\w+", text)) >= 3 and text.count("`") % 2 == 0 and text[0] not in "-)]}"
+
+
 def claims(root: Path, folder: Path, out: Path) -> None:
-    from cited_rag.answer import _CITATION, Sentence, check, parse
+    from cited_rag.answer import Sentence, check, parse
     from cited_rag.index import Hit
 
     index = index_of(root)
     by_text = {c.indexed: c for c in index.chunks}
-    found, uncited, seen = {}, 0, set()
+    found, uncited, broken, seen = {}, 0, 0, set()
     for file in sorted(folder.rglob("*.json")):
         data = json.loads(file.read_text("utf-8"))
         for row in data["rows"]:
@@ -83,12 +96,13 @@ def claims(root: Path, folder: Path, out: Path) -> None:
             hits = [Hit(by_text[p], 1, 1) for p in row["passages"]]
             for sentence in parse(row["reply"]):
                 cited = [n for n in sentence.citations if 1 <= n <= len(hits)]
-                text = " ".join(_CITATION.sub("", sentence.text).split()).replace(" .", ".")
-                passage = "\n\n".join(row["passages"][n - 1] for n in cited)
-                if not cited:
-                    uncited += 1
-                elif (passage, text) not in seen:
-                    seen.add((passage, text))
+                uncited += not cited
+                cited = cited or list(range(1, len(hits) + 1))
+                text, passage = tidy(sentence.text), "\n\n".join(row["passages"][n - 1] for n in cited)
+                if not text or not whole(text):
+                    broken += 1
+                elif (row["group"], text) not in seen:
+                    seen.add((row["group"], text))
                     problem = check(Sentence(sentence.text, tuple(cited)), hits, index)
                     claim = {"text": text, "group": row["group"], "expected": {}, "tags": [data["model"]]}
                     claim["input"] = {"passage": passage, "question": row["question"]}
@@ -105,7 +119,7 @@ def claims(root: Path, folder: Path, out: Path) -> None:
     for i, (claim, _) in enumerate(chosen):
         claim["id"] = f"c{i:03}"
     save(out / "claims.json", as_run("faithfulness", [c for c, _ in chosen], [r for _, r in chosen]))
-    print(f"{len(chosen)} claims, {uncited} sentences without a citation were left out")
+    print(f"{len(chosen)} claims, {broken} broken pieces left out, {uncited} sentences had no citation")
 
     known, results = [], []
     for i, c in enumerate(json.loads((root / "evals" / "claims.json").read_text("utf-8"))):
