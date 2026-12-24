@@ -10,7 +10,7 @@ Tracing and evaluation for apps that use language models, on your own computer. 
 
 ## Start
 
-It needs Docker. On Windows, Docker Desktop.
+It needs Docker. On Windows that is Docker Desktop, with WSL 2: `winget install Docker.DockerDesktop`, open it once and wait until it says that the engine is running.
 
 ```powershell
 git clone https://github.com/cxnieto/spanbook

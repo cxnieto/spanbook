@@ -27,7 +27,11 @@ def get(path: str):
 
 
 def main() -> int:
-    assert get("/api/health")["ok"]
+    try:
+        assert get("/api/health")["ok"]
+    except OSError as e:
+        print(f"NOT ok: nothing answers at {URL} ({e}).\nIs Docker running? Start spanbook with: docker compose up -d")
+        return 1
     assert "<title>spanbook</title>" in get("/")
     client = Client("smoke", URL, version=str(time.time_ns()), capture=True)
     with client.trace("smoke test") as root:

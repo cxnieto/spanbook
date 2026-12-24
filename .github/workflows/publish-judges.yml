@@ -1,0 +1,32 @@
+name: publish-judges
+
+# Joins the scores of a `judges` run and leaves them in the branch `judges-results`, to review before merging.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: Number of the judges run, required: true }
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e "./sdk[evals]"
+      - uses: actions/download-artifact@v4
+        with: { name: claims, path: evals/faithfulness/data, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "judge-*", path: judges, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - run: python evals/faithfulness/build.py merge && python evals/faithfulness/report.py --write | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -b judges-results
+          git add evals/faithfulness
+          git commit -m "Add judge scores of run ${{ inputs.run_id }}"
+          git push -f origin judges-results
