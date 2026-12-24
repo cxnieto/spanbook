@@ -25,6 +25,9 @@ jobs:
       - run: git clone -q https://github.com/cxnieto/cited-rag ../cited-rag && git -C ../cited-rag checkout -q $CITED_RAG
       - run: pip install -e "./sdk[evals]" -e ../cited-rag
       - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          pgrep -x ollama || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
+          timeout 60 sh -c 'until curl -fs http://127.0.0.1:11434/api/version; do sleep 1; done'
       - run: ollama pull "${{ matrix.model }}"
       - run: python evals/faithfulness/build.py answers --model "${{ matrix.model }}" --out answers/answers.json
       - run: echo "NAME=$(echo '${{ matrix.model }}' | tr ':' '_')" >> "$GITHUB_ENV"
@@ -59,6 +62,9 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install -e "./sdk[evals]"
       - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          pgrep -x ollama || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
+          timeout 60 sh -c 'until curl -fs http://127.0.0.1:11434/api/version; do sleep 1; done'
       - run: ollama pull "${{ matrix.model }}"
       - uses: actions/download-artifact@v4
         with: { name: claims, path: evals/faithfulness/data }
