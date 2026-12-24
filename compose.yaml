@@ -1,0 +1,50 @@
+name: spanbook
+
+x-server: &server
+  build: .
+  image: spanbook-server
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+  # Lets a container reach the Ollama of the host. Docker Desktop has the name already, Linux needs this line.
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  environment: &env
+    DATABASE_URL: postgresql://spanbook:${POSTGRES_PASSWORD:-spanbook}@db/spanbook
+    SPANBOOK_KEY: ${SPANBOOK_KEY:-}
+    SPANBOOK_HOSTS: ${SPANBOOK_HOSTS:-}
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: spanbook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spanbook}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spanbook -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  api:
+    <<: *server
+    # Only this computer can open it. There is no login.
+    ports: ["127.0.0.1:${SPANBOOK_PORT:-8321}:8321"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8321/api/health')"]
+      interval: 5s
+      retries: 20
+
+  worker:
+    <<: *server
+    command: ["worker"]
+    environment:
+      <<: *env
+      SPANBOOK_LLM_URL: ${SPANBOOK_LLM_URL:-http://host.docker.internal:11434/v1}
+      SPANBOOK_LLM_KEY: ${SPANBOOK_LLM_KEY:-}
+      SPANBOOK_JUDGE_URL: ${SPANBOOK_JUDGE_URL:-}
+      SPANBOOK_JUDGE_KEY: ${SPANBOOK_JUDGE_KEY:-}
+      SPANBOOK_KEEP_DAYS: ${SPANBOOK_KEEP_DAYS:-30}
+
+volumes:
+  data:
